@@ -45,6 +45,27 @@ flowchart LR
 - DevOps: Docker, Docker Compose, Nginx
 - Payment Integration: Razorpay Sandbox, Webhooks
 
+  ## Dataset
+
+This project uses the IEEE-CIS Fraud Detection dataset
+for machine learning-based transaction fraud detection.
+
+**Dataset Size:** Approximately 1.27 GB
+
+**Target Variable:** isFraud
+
+**Data Source:** [Kaggle – IEEE-CIS Fraud Detection](https://www.kaggle.com/competitions/ieee-fraud-detection/data)
+
+### Dataset Structure
+
+- train_transaction.csv
+- train_identity.csv
+- test_transaction.csv
+- test_identity.csv
+
+Download and extract the dataset into the data/ directory
+before running the training notebook.
+
 ## Repository structure
 
 ```text
