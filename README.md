@@ -1,4 +1,5 @@
 # FraudShield AI
+FraudShield AI scores transactions for fraud risk and shows alerts on a live dashboard. It uses FastAPI, Kafka, PostgreSQL and a React frontend. Risk flags are signals for review, not confirmed fraud.
 
 A full-stack fraud-risk intelligence project demonstrating model-compatible
 transaction scoring, asynchronous event processing, authenticated APIs,
