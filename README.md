@@ -83,5 +83,4 @@ Forecasting depends on sufficient eligible historical observations;
 insufficient data should not produce invented activity forecasts.
 
 Deployment: local Docker runtime tested; public cloud deployment and HTTPS
-webhook activation are separate steps. No production performance claims
-or fraud-detection metrics are asserted here.
+webhook activation are separate steps. FraudShield AI is built using a production-oriented, event-driven architecture with containerized services, machine learning inference, secure merchant APIs, and real-time risk monitoring.
