@@ -1,0 +1,87 @@
+# FraudShield AI
+
+A full-stack fraud-risk intelligence project demonstrating model-compatible
+transaction scoring, asynchronous event processing, authenticated APIs,
+and a dashboard for risk monitoring and sandbox payment events.
+
+## Features
+
+- FastAPI backend with JWT authentication, scoped merchant API keys,
+  expiry/revocation and request validation.
+- Machine-learning fraud-risk inference for transactions with compatible
+  model features. Risk flags are not confirmed fraud.
+- Kafka producer/consumer processing, PostgreSQL persistence and Redis.
+- React/Vite dashboard for transactions, alerts, analytics and forecasting.
+- Separate merchant payment-event ingestion, idempotent retries and
+  ownership-aware listing. Ordinary payment events are not automatically
+  scored by the model.
+- Razorpay test checkout and optional signature-verifying test webhook
+  receiver. Webhook stays disabled until configured for HTTPS staging.
+
+## Architecture
+
+```mermaid
+flowchart LR
+    UI[React dashboard] --> API[FastAPI]
+    M[Merchant client] --> API
+    API --> DB[(PostgreSQL)]
+    API --> R[(Redis)]
+    DB --> P[Outbox producer]
+    P --> K[Kafka]
+    K --> C[Consumer and ML inference]
+    C --> DB
+    RP[Razorpay sandbox] -. Optional signed webhook .-> API
+```
+
+## Technology
+
+Python, FastAPI, React, Vite, Nginx, PostgreSQL, Redis, Apache Kafka,
+Docker and Docker Compose.
+
+## Repository structure
+
+```text
+backend/     API, authentication, ingestion, merchant routes and SQL
+src/         Event processing, inference, forecasting and test scripts
+frontend/    React dashboard and frontend container configuration
+Dockerfile   Backend runtime image
+docker-compose*.yml  Local service definitions
+.env.example        Non-secret configuration template
+```
+
+## Local development
+
+This public source snapshot intentionally excludes private datasets, trained
+model artifacts, notebook outputs, database dumps, credentials and generated
+dependencies. A fresh installation requires separately obtained, compatible
+model artifacts, licensed data where needed, and the correct database
+initialization/migrations. Do not copy production or personal data into a
+demo instance.
+
+For the existing configured local environment, start Docker Desktop and use:
+
+```powershell
+docker build -t fraudshield-runtime:local .
+docker build -t fraudshield-frontend:local ./frontend
+docker compose -f docker-compose.yml -f docker-compose.runtime.yml up -d
+```
+
+Use your own local environment values based on `.env.example`.
+Do not commit the actual `.env`. The API documentation is served locally at
+http://localhost:8000/docs and the dashboard at http://localhost:5173
+when the matching services are running.
+
+## Testing and demo scope
+
+The payment-event tests (`python src/test_payment_events.py`) exercise a
+running configured API with test credentials, including idempotency,
+validation and access restrictions. The Razorpay checkout script runs in
+sandbox mode only; no real payment is intended. Test payment events remain
+separate from model-scored transactions.
+
+Forecasting depends on sufficient eligible historical observations;
+insufficient data should not produce invented activity forecasts.
+
+Deployment: local Docker runtime tested; public cloud deployment and HTTPS
+webhook activation are separate steps. No production performance claims
+or fraud-detection metrics are asserted here.

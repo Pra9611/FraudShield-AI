@@ -1,0 +1,15 @@
+**
+!Dockerfile
+!requirements.txt
+!backend/
+backend/*
+!backend/*.py
+!src/
+src/*
+!src/inference.py
+!src/producer.py
+!src/consumer.py
+!models/
+models/*
+!models/fraud_model_v2.joblib
+!models/forecast.json

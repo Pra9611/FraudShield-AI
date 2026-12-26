@@ -1,0 +1,39 @@
+x-runtime: &runtime
+  image: fraudshield-runtime:local
+  environment:
+    POSTGRES_HOST: postgres
+    REDIS_HOST: redis
+    KAFKA_BOOTSTRAP_SERVERS: kafka:19092
+
+  env_file:
+    - .env
+
+services:
+  fraud-api:
+    <<: *runtime
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      - postgres
+      - redis
+
+  fraud-producer:
+    <<: *runtime
+    command: ["python", "-m", "src.producer", "--outbox"]
+    depends_on:
+      - kafka
+      - postgres
+
+  fraud-consumer:
+    <<: *runtime
+    command: ["python", "src/consumer.py"]
+    depends_on:
+      - kafka
+      - postgres
+  
+  fraud-frontend:
+    image: fraudshield-frontend:local
+    ports:
+      - "127.0.0.1:5173:80"
+    depends_on:
+      - fraud-api
