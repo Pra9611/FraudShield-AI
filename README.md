@@ -4,6 +4,7 @@ FraudShield AI scores transactions for fraud risk and shows alerts on a live das
 A full-stack fraud-risk intelligence project demonstrating model-compatible
 transaction scoring, asynchronous event processing, authenticated APIs,
 and a dashboard for risk monitoring and sandbox payment events.
+• Trained an XGBoost fraud-risk model on [N] transactions ([X]% fraud), achieving [R] recall at [P] precision and [A] PR-AUC on a held-out test set.
 
 ## Features
 
