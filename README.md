@@ -34,10 +34,15 @@ flowchart LR
     RP[Razorpay sandbox] -. Optional signed webhook .-> API
 ```
 
-## Technology
+## Technology Stack
 
-Python, FastAPI, React, Vite, Nginx, PostgreSQL, Redis, Apache Kafka,
-Docker and Docker Compose.
+- Machine Learning: XGBoost, Fraud Risk Scoring, Predictive Analytics
+- Data Science: Python, Pandas, Statistical Forecasting
+- Data Engineering: Apache Kafka, PostgreSQL, Redis
+- Backend: FastAPI, REST APIs, JWT Authentication
+- Frontend: React, Vite
+- DevOps: Docker, Docker Compose, Nginx
+- Payment Integration: Razorpay Sandbox, Webhooks
 
 ## Repository structure
 
