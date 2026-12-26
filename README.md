@@ -68,9 +68,9 @@ before running the training notebook.
 
 ## Model Testing Scores
 
-	Accuracy	Precision	Recall	F1 Score	ROC-AUC	Average Precision
-Version 1	0.8950	0.1648	0.4959	0.2474	0.8178	0.2002
-Version 2	0.9066	0.2243	0.6850	0.3379	0.8968	0.5098
+# Accuracy  Precision  Recall   F1 Score ROC-AUC Average Precision
+ -Version 1  0.8950	   0.1648    0.4959   0.2474	  0.8178	0.2002
+ -Version 2  0.9066	   0.2243    0.6850   0.3379	  0.8968	0.5098
 
 
 ## Repository structure
